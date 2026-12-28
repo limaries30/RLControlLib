@@ -104,6 +104,20 @@ Bellman operator takes the infimum over all feasible controls at each state.
 - State assumptions explicitly and only where needed.
 - Do not include `sorry` or `admit` in completed proofs.
 
+## Issues
+
+You can [open an issue](https://github.com/limaries30/RLControlLib/issues/new)
+even if you're new to Lean.
+
+- **Questions** about Lean syntax, mathematical definitions, or library usage.
+- **Formalization requests** for definitions or theorems you'd like to see in the library.
+- **Bug reports** about incorrect definitions, build failures, or unexpected behavior.
+- **Suggestions** for improving proofs, documentation, or library organization.
+
+No specific issue template is required. Use whatever format best communicates
+your question or suggestion. Include mathematical references or Lean code
+when they help explain the issue.
+
 ## Git and Pull Requests
 
 - Keep each pull request focused on one topic.
