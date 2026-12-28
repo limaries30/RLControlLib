@@ -1,0 +1,6 @@
+/.lake/
+.DS_Store
+
+# Local research and planning materials
+/RLControlLib_Project_Brief.pdf
+/SURVEY.md
