@@ -90,9 +90,10 @@ with this module comment.
 /-!
 # Bellman operators
 
-Following Bertsekas, *Abstract Dynamic Programming*, §1.2.1, the policy
-operator evaluates one stage using an admissible decision rule. The
-Bellman operator takes the infimum over all feasible controls at each state.
+Following Bertsekas, *Abstract Dynamic Programming*, §1.2.1, we write `Tμ`
+for the policy operator that evaluates one stage using an admissible rule `μ`.
+We write `T` for the Bellman operator that takes the infimum over all feasible
+controls at each state.
 -/
 ```
 
