@@ -6,8 +6,8 @@ We follow the [Mathlib naming conventions](https://mathlib.org/contribute/naming
 
 | Convention | Example | Used for |
 |---|---|---|
-| `lowerCamelCase` | `feasibleControls` | Functions and ordinary values |
-| `UpperCamelCase` (PascalCase) | `DecisionRule`, `IsAdmissible` | Types, structures and predicates |
+| `lowerCamelCase` | `feasibleControls`, `stationaryPolicy` | Functions and ordinary values |
+| `UpperCamelCase` (PascalCase) | `AdmissibleRule`, `IsAdmissible` | Types, structures and predicates |
 | `snake_case` | `exists_admissible_policy` | Theorems and lemmas |
 
 A function's name follows its return type. For example, `feasibleControls`
@@ -20,9 +20,94 @@ before the namespace, in each mathematical module. This lets importing
 modules unfold definitions and use theorems. Mark internal declarations
 as `private`.
 
+```lean
+module
+
+public import Mathlib.Data.Set.Defs
+
+/-!
+# Module title
+
+Module description.
+-/
+
+@[expose] public section
+
+namespace RLControlLib.AbstractDP
+
+-- Definitions and theorems
+
+end RLControlLib.AbstractDP
+```
+
 ## Variables and Assumptions
 
 - Use `variable` for types and parameters shared by several declarations.
 - If only one declaration uses a parameter, write it directly in that declaration.
 - State assumptions only where needed.
 - Use `section ... end` to limit shared variables to the declarations that use them.
+
+In [Basic.lean](RLControlLib/AbstractDP/Basic.lean), several declarations
+share `X`, `U`, and `feasibleControls`. The parameter `μ` is local to
+`IsAdmissible`.
+
+```lean
+variable {X U : Type*}
+variable (feasibleControls : X → Set U)
+
+def IsAdmissible (μ : X → U) : Prop :=
+  ∀ x, μ x ∈ feasibleControls x
+```
+
+## Directory and File Organization
+
+- Organize directories by mathematical area.
+- Organize files by mathematical concept.
+- Use `UpperCamelCase` for directory and file names.
+- Follow the planned library structure in [ROADMAP.md](ROADMAP.md).
+
+The planned `AbstractDP` directory includes these files.
+
+```text
+RLControlLib/
+└── AbstractDP/
+    ├── Basic.lean
+    ├── Bellman.lean
+    └── Monotonicity.lean
+```
+
+## Mathematical Documentation and References
+
+- Begin each module with a brief description of its mathematical purpose.
+- Document public definitions and theorems using `/-- ... -/`.
+- Cite the textbook section, definition, or proposition when applicable.
+- Explain any differences between the textbook formulation and our formalization.
+
+For example, [Bellman.lean](RLControlLib/AbstractDP/Bellman.lean) opens
+with this module comment.
+
+```lean
+/-!
+# Bellman operators
+
+Following Bertsekas, *Abstract Dynamic Programming*, §1.2.1, the policy
+operator evaluates one stage using an admissible decision rule. The
+Bellman operator takes the infimum over all feasible controls at each state.
+-/
+```
+
+## Proof Guidelines
+
+- Reuse existing Mathlib results whenever possible.
+- Prefer short, readable proofs.
+- Break long proofs into meaningful intermediate lemmas.
+- State assumptions explicitly and only where needed.
+- Do not include `sorry` or `admit` in completed proofs.
+
+## Git and Pull Requests
+
+- Keep each pull request focused on one topic.
+- Write clear, descriptive commit messages.
+- Run `lake build` before submitting Lean changes.
+- Explain the mathematical motivation for new definitions and theorems.
+- Update relevant documentation when necessary.
