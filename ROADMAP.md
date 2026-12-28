@@ -57,14 +57,14 @@ policies. Define N-stage cost when a result first needs it.
 
 ## M2 — Monotonicity and Contraction Properties
 
-**Planned.** Following Bertsekas, §§1.2.1–1.2.2, establish how properties
+**In progress.** Following Bertsekas, §§1.2.1–1.2.2, establish how properties
 of the one-step mapping `H` carry over to the policy and Bellman operators.
 
 ### 2.1 Operator comparison
 
-- [ ] In [Bellman.lean](RLControlLib/AbstractDP/Bellman.lean), prove
-  `T J ≤ Tμ J` for every admissible rule `μ` when the feasible one-step
-  costs are bounded below at each state.
+- [x] In [Bellman.lean](RLControlLib/AbstractDP/Bellman.lean),
+  `bellmanOperator_le_policyOperator` proves `T J ≤ Tμ J` for every admissible
+  rule `μ` when the feasible one-step costs are bounded below at each state.
 
 ### 2.2 Greedy decision rules
 
