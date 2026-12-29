@@ -52,4 +52,47 @@ theorem bellmanOperator_le_policyOperator
   intro x
   exact ciInf_le (hBddBelow x) ⟨μ.val x, μ.property x⟩
 
+/-- A rule `μ` is greedy with respect to `J` if it minimizes the one-step cost
+over the feasible controls at every state. -/
+def IsGreedy : Prop :=
+  ∀ x, ∀ u ∈ feasibleControls x,
+    H x (μ.val x) J ≤ H x u J
+
+/-- At each state, the cost of the control chosen by a greedy rule is a lower
+bound for all feasible one-step costs. -/
+theorem IsGreedy.oneStepCostsBoundedBelow
+    (hGreedy : IsGreedy feasibleControls H J μ) :
+    OneStepCostsBoundedBelow feasibleControls H J := by
+  intro x
+  refine ⟨H x (μ.val x) J, ?_⟩
+  rintro _ ⟨u, rfl⟩
+  exact hGreedy x u.val u.property
+
+/-- A rule that is greedy with respect to `J` attains the Bellman infimum
+at every state. -/
+theorem IsGreedy.policyOperator_eq_bellmanOperator
+    (hGreedy : IsGreedy feasibleControls H J μ) :
+    Tμ J = T J := by
+  have hBddBelow := IsGreedy.oneStepCostsBoundedBelow feasibleControls H J μ hGreedy
+  have hBellman : T J ≤ Tμ J :=
+    bellmanOperator_le_policyOperator feasibleControls H J μ hBddBelow
+  have hPolicy : Tμ J ≤ T J := by
+    intro x
+    have : Nonempty (feasibleControls x) := ⟨⟨μ.val x, μ.property x⟩⟩
+    exact le_ciInf fun u => hGreedy x u.val u.property
+  exact le_antisymm hPolicy hBellman
+
+/-- When feasible one-step costs are bounded below at each state, a rule is greedy
+with respect to `J` exactly when its policy operator agrees with the Bellman operator
+at `J`. -/
+theorem isGreedy_iff_policyOperator_eq_bellmanOperator
+    (hBddBelow : OneStepCostsBoundedBelow feasibleControls H J) :
+    IsGreedy feasibleControls H J μ ↔ Tμ J = T J := by
+  constructor
+  · exact IsGreedy.policyOperator_eq_bellmanOperator feasibleControls H J μ
+  · intro hEq x u hu
+    change Tμ J x ≤ H x u J
+    rw [hEq]
+    exact ciInf_le (hBddBelow x) ⟨u, hu⟩
+
 end RLControlLib.AbstractDP
