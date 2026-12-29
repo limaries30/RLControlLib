@@ -68,9 +68,11 @@ of the one-step mapping `H` carry over to the policy and Bellman operators.
 
 ### 2.2 Greedy decision rules
 
-- [ ] In `Bellman.lean`, define a greedy rule as one that minimizes the
-  one-step cost at every state for a given `J`. Prove that this is
-  equivalent to `Tμ J = T J` under the same boundedness assumption.
+- [x] In [Bellman.lean](RLControlLib/AbstractDP/Bellman.lean), `IsGreedy`
+  means that the rule minimizes the one-step cost at every state for a given `J`.
+  When feasible costs are bounded below at each state,
+  `isGreedy_iff_policyOperator_eq_bellmanOperator` proves that this is
+  equivalent to `Tμ J = T J`.
 
 ### 2.3 Monotonicity
 
