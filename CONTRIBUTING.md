@@ -65,16 +65,14 @@ def IsAdmissible (μ : X → U) : Prop :=
 - Organize files by mathematical concept.
 - Use `UpperCamelCase` for directory and file names.
 - Follow the planned library structure in [ROADMAP.md](ROADMAP.md).
+- Reuse Mathlib definitions and theorems whenever possible.
+- When adding general mathematics missing from Mathlib, follow Mathlib's
+  directory hierarchy for the corresponding area.
+- Keep general mathematical modules independent of domain-specific modules.
 
-The planned `AbstractDP` directory includes these files.
-
-```text
-RLControlLib/
-└── AbstractDP/
-    ├── Basic.lean
-    ├── Bellman.lean
-    └── Monotonicity.lean
-```
+For example, `AbstractDP/Contraction.lean` can import
+`Analysis/Normed/SupNorm.lean`. The sup norm module should work with
+general functions without importing `AbstractDP`.
 
 ## Mathematical Documentation and References
 
@@ -99,7 +97,6 @@ controls at each state.
 
 ## Proof Guidelines
 
-- Reuse existing Mathlib results whenever possible.
 - Prefer short, readable proofs.
 - Break long proofs into meaningful intermediate lemmas.
 - State assumptions explicitly and only where needed.

@@ -2,20 +2,13 @@
 
 ## Planned Library Structure
 
-`Basic.lean` and `Bellman.lean` already exist. Create the remaining files
-and directories as work begins on each topic.
+Create files and directories as work begins on each topic.
 
 ```text
 RLControlLib/
+├── Analysis/
+│   └── Normed/
 ├── AbstractDP/
-│   ├── Basic.lean
-│   ├── Bellman.lean
-│   ├── Monotonicity.lean
-│   ├── Contraction.lean
-│   ├── Cost.lean
-│   ├── Optimality.lean
-│   ├── ValueIteration.lean
-│   └── PolicyIteration.lean
 ├── OptimalControl/
 ├── MDP/
 └── ReinforcementLearning/
@@ -26,7 +19,7 @@ RLControlLib/
 | Milestone | Directory | Lean files |
 |---|---|---|
 | M1 — Problem Formulation | `AbstractDP/` | `Basic.lean`, `Bellman.lean` |
-| M2 — Monotonicity and Contraction Properties | `AbstractDP/` | `Bellman.lean`, `Monotonicity.lean`, `Contraction.lean` |
+| M2 — Monotonicity and Contraction Properties | `Analysis/Normed/`, `AbstractDP/` | `SupNorm.lean`, `Bellman.lean`, `Monotonicity.lean`, `Contraction.lean` |
 | M3 — Contractive Models | `AbstractDP/` | `Contraction.lean`, `Cost.lean`, `Optimality.lean`, `ValueIteration.lean`, `PolicyIteration.lean` |
 | M4 — Optimal Control and Markov Decision Processes | `OptimalControl/`, `MDP/` | To be decided |
 | M5 — Reinforcement Learning Theory | `ReinforcementLearning/` | To be decided |
@@ -84,11 +77,24 @@ of the one-step mapping `H` carry over to the policy and Bellman operators.
 
 ### 2.4 Contraction
 
-- [ ] In `Contraction.lean`, specify a space of value functions that both
-  operators preserve. Prove that a uniform contraction bound on `H`
-  gives both operators the same contraction bound.
+Use the **weighted sup norm** from Bertsekas,
+[§1.2.2, Assumption 1.2.2](https://web.mit.edu/dimitrib/www/AbstractDP_ED3_TEXT_2021.pdf#page=24).
+Fix a weight function `v` with `v(x) > 0` at every state. A value function `J`
+belongs to `B(X)` when the ratios `|J(x)| / v(x)` have a common upper bound
+over all states. Their supremum is the weighted sup norm of `J`.
+Taking `v(x) = 1` everywhere recovers the ordinary sup norm.
 
-The choice between the ordinary and weighted sup norms remains open.
+- [x] Define `IsWeightedBounded` in [Contraction.lean](RLControlLib/AbstractDP/Contraction.lean)
+  to express the condition for membership in `B(X)` with positive weights.
+- [x] Represent `B(X)` as the subtype `WeightedBoundedValueFunction v`.
+- [x] Define `weightedSupNorm` on `B(X)`.
+- [ ] Move weighted boundedness and the weighted sup norm to
+  `Analysis/Normed/SupNorm.lean` for general real-valued functions.
+  Reuse Mathlib's sup norm by applying it to `x ↦ f x / v x` for positive weights.
+- [ ] In `AbstractDP/Contraction.lean`, use the general definitions for `B(X)`
+  and state Bertsekas's contraction assumption on `H`.
+- [ ] State when `Tμ` and `T` preserve `B(X)`. Prove that a uniform contraction
+  bound on `H` gives both operators the same contraction bound.
 
 ## M3 — Contractive Models
 
@@ -98,7 +104,7 @@ on optimality and convergence.
 
 ### 3.1 Fixed-point theory
 
-- [ ] Verify that the value function space chosen in M2 is nonempty and complete.
+- [ ] Verify that `B(X)` is nonempty and complete under the weighted sup norm.
 - [ ] Apply Mathlib's Banach fixed-point theorem to prove that each policy
   operator `Tμ` has a unique fixed point.
 - [ ] Prove that the Bellman operator `T` has a unique fixed point.
