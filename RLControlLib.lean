@@ -2,6 +2,7 @@ module
 
 public import RLControlLib.AbstractDP.Basic
 public import RLControlLib.AbstractDP.Bellman
+public import RLControlLib.AbstractDP.Monotonicity
 
 /-!
 # RLControlLib

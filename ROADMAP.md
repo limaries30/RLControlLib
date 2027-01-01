@@ -76,10 +76,11 @@ of the one-step mapping `H` carry over to the policy and Bellman operators.
 
 ### 2.3 Monotonicity
 
-- [ ] In `Monotonicity.lean`, state what it means for `H` to be monotone
-  in the continuation value. Prove that `J ≤ J'` implies `Tμ J ≤ Tμ J'`
-  and, when the feasible cost sets are nonempty and bounded below,
-  `T J ≤ T J'`. All comparisons are pointwise.
+- [x] In [Monotonicity.lean](RLControlLib/AbstractDP/Monotonicity.lean),
+  `IsMonotoneInValue` states that `H` is monotone in the continuation value.
+  For `J ≤ J'`, this gives `Tμ J ≤ Tμ J'` for every admissible rule `μ`.
+  If feasible one-step costs at `J` are bounded below at each state, it also
+  gives `T J ≤ T J'`. When this bound exists for every `J`, `T` is monotone.
 
 ### 2.4 Contraction
 
