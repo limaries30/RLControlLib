@@ -84,15 +84,14 @@ belongs to `B(X)` when the ratios `|J(x)| / v(x)` have a common upper bound
 over all states. Their supremum is the weighted sup norm of `J`.
 Taking `v(x) = 1` everywhere recovers the ordinary sup norm.
 
-- [x] Define `IsWeightedBounded` in [Contraction.lean](RLControlLib/AbstractDP/Contraction.lean)
-  to express the condition for membership in `B(X)` with positive weights.
-- [x] Represent `B(X)` as the subtype `WeightedBoundedValueFunction v`.
-- [x] Define `weightedSupNorm` on `B(X)`.
-- [ ] Move weighted boundedness and the weighted sup norm to
-  `Analysis/Normed/SupNorm.lean` for general real-valued functions.
-  Reuse Mathlib's sup norm by applying it to `x ↦ f x / v x` for positive weights.
-- [ ] In `AbstractDP/Contraction.lean`, use the general definitions for `B(X)`
-  and state Bertsekas's contraction assumption on `H`.
+- [x] In [SupNorm.lean](RLControlLib/Analysis/Normed/SupNorm.lean), define
+  `IsWeightedBounded` and `WeightedBoundedFunction` for real-valued functions.
+- [x] Define `weightedSupNorm` using Mathlib's ℓ∞ norm of `x ↦ f x / v x` for
+  positive weights. Prove the supremum formula in `weightedSupNorm_eq_iSup`.
+- [x] In [Contraction.lean](RLControlLib/AbstractDP/Contraction.lean), represent
+  Bertsekas's `B(X)` as `WeightedBoundedValueFunction v`, an abbreviation for
+  `WeightedBoundedFunction v`.
+- [ ] State Bertsekas's contraction assumption on `H`.
 - [ ] State when `Tμ` and `T` preserve `B(X)`. Prove that a uniform contraction
   bound on `H` gives both operators the same contraction bound.
 
